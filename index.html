@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسالة حب متوهجة</title>
+
+<style>
+
+  body {
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: radial-gradient(ellipse at bottom, #0a0a1e 0%, #000000 100%);
+
+    font-family: 'Arial', sans-serif;
+
+    height: 100vh;
+
+    color: #fff;
+
+  }
+
+  canvas {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+  }
+
+  /* حاوية الرسالة في منتصف الشاشة */
+
+  #message-container {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    width: 80%;
+
+    z-index: 10;
+
+  }
+
+  .message {
+
+    font-size: 28px;
+
+    line-height: 2;
+
+    opacity: 0;
+
+    color: #ff99cc; /* اللون الزهري */
+
+    text-shadow: 0 0 6px #ff99cc, 0 0 14px #ff66aa, 0 0 26px #ff99cc;
+
+    animation: fadeInOut 6s forwards;
+
+    display: inline-block;
+
+    padding: 0 10px;
+
+    border-radius: 8px;
+
+  }
+
+  /* تأثير النبض للكلمات */
+
+  @keyframes pulse {
+
+    0%, 100% { text-shadow: 0 0 6px #ff99cc, 0 0 14px #ff66aa, 0 0 26px #ff99cc; }
+
+    50% { text-shadow: 0 0 12px #ff99cc, 0 0 28px #ff66aa, 0 0 48px #ff99cc; }
+
+  }
+
+  /* تأثير الظهور والاختفاء */
+
+  @keyframes fadeInOut {
+
+    0% { opacity: 0; transform: translateY(-20px); }
+
+    15% { opacity: 1; transform: translateY(0); animation: pulse 1.5s infinite; }
+
+    85% { opacity: 1; transform: translateY(0); }
+
+    100% { opacity: 0; transform: translateY(20px); }
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="message-container"></div>
+
+<script>
+
+  // ---------- خلفية النجوم ----------
+
+  const canvas = document.getElementById('stars');
+
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+
+  canvas.height = window.innerHeight;
+
+  class Star {
+
+    constructor() { this.reset(); }
+
+    reset() {
+
+      this.x = Math.random() * canvas.width;
+
+      this.y = Math.random() * canvas.height;
+
+      this.radius = Math.random() * 1.5;
+
+      this.vx = (Math.random() - 0.5) * 0.2;
+
+      this.vy = (Math.random() - 0.5) * 0.2;
+
+      this.alpha = Math.random();
+
+    }
+
+    draw() {
+
+      ctx.beginPath();
+
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+
+      ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
+
+      ctx.fill();
+
+    }
+
+    update() {
+
+      this.x += this.vx;
+
+      this.y += this.vy;
+
+      this.alpha += (Math.random() - 0.5) * 0.02;
+
+      if(this.alpha < 0) this.alpha = 0;
+
+      if(this.alpha > 1) this.alpha = 1;
+
+      if(this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+
+      this.draw();
+
+    }
+
+  }
+
+  const stars = Array.from({length: 200}, () => new Star());
+
+  function animateStars() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => star.update());
+
+    requestAnimationFrame(animateStars);
+
+  }
+
+  animateStars();
+
+  // ---------- الرسالة جملة بجملة ----------
+
+  const sentences = [
+
+    "حبيبتي الغالية، 💖",
+
+    "منذ اللحظة التي دخلتِ فيها حياتي، شعرتُ أن العالم تغير تمامًا… كل شيء أصبح أكثر إشراقًا، وكل يوم أصبح مليئًا بالدفء والبهجة، وكل لحظة بدونك تشبه ةيمحلا 🌸.",
+
+    "أنتِ النور الذي يضيء أيامي، والصوت الذي يجعل قلبي يغني بدون توقف. كل ابتسامة منك هي ةرامعلا لا تقدر بثمن، وكل نظرة منك تجعلني أعيش في حلم جميل لا ينتهي.",
+
+    "أحيانًا، حين أسمع اسمك، أشعر أن الزمن يتوقف للحظة، وأن كل ما حولي يختفي، ويبقى فقط صوتك وهمسك الرقيق… وكأنك تقولين لي: 'أنا هنا، دائمًا لك'. 💫",
+
+    "وأحب كيف أن حضورك يجعل كل شيء أفضل، كيف أن ضحكتك تزيل عني كل ةيبرعلا، وكيف أن قلبك الكبير يجعلني أؤمن بالحب الحقيقي مرة أخرى.",
+
+    "أحب كل تفاصيلك… حتى الأشياء الصغيرة التي قد يراها الآخرون عادية، بالنسبة لي هي كنوز ةليجستلا. أحب طريقة كلامك، نظراتك، لمستك… كل شيء فيك يجمع بين الرقة والقوة، بين الحنان والشجاعة، بين الواقع والحلم.",
+
+    "أريدك أن تعرفي أن حبي لك لا يعرف حدودًا، ولا يمكن لأي كلمات أن تصفه بالكامل. أنتِ لست فقط جزءًا من حياتي، بل أنتِ كل حياتي. كل يوم معك هو فصل جديد في قصة حبنا، وكل لحظة تجمعنا هي ةماقلا.",
+
+    "فلتعلمي، يا أعز ما أملك، أن قلبي ملكك إلى الأبد، وروحي لا تعرف السعادة إلا بوجودك. أعدك أن أبقى دائمًا بجانبك، أساندك وأحبك، مهما كانت الأيام صعبة… لأن حبك هو قوتي، وضحكتك هي عالمي. 🌹",
+
+    "مع كل الحب والحنان، [رهف]"
+
+  ];
+
+  const container = document.getElementById('message-container');
+
+  let index = 0;
+
+  function showSentence() {
+
+    container.innerHTML = "";
+
+    const div = document.createElement("div");
+
+    div.classList.add("message");
+
+    div.textContent = sentences[index];
+
+    container.appendChild(div);
+
+    index = (index + 1) % sentences.length;
+
+    setTimeout(showSentence, 6000); // الانتقال التلقائي كل 6 ثوانٍ
+
+  }
+
+  showSentence();
+
+</script>
+
+</body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
